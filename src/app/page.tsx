@@ -1,5 +1,6 @@
 import Link from "next/link";
 import GempaCard from "@/components/GempaCard";
+import PetaGempaClient from "@/components/PetaGempaClient";
 import { gempaDirasakan, gempaTerbaru, jarakKePaluKm } from "@/lib/bmkg";
 
 export const revalidate = 300;
@@ -47,6 +48,17 @@ export default async function Beranda() {
               beberapa saat lagi, atau cek langsung di bmkg.go.id.
             </p>
           )}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-xl font-bold">Peta titik gempa</h2>
+        <p className="mt-1 text-sm text-slate-500">
+          Episentrum gempa dirasakan terakhir dari BMKG, dengan Kota Palu
+          sebagai titik acuan.
+        </p>
+        <div className="mt-4">
+          <PetaGempaClient daftar={dirasakan} />
         </div>
       </section>
 

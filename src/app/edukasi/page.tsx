@@ -52,6 +52,15 @@ const SECTIONS = [
     ],
   },
   {
+    judul: "Golden Time & peringatan dini (InaEEWS)",
+    isi: [
+      "Gelombang P merambat lebih cepat (±6 km/detik) daripada gelombang S yang merusak (±3,5 km/detik). Jeda di antaranya disebut Golden Time.",
+      "Sistem peringatan dini BMKG (InaEEWS) memanfaatkan jeda itu: sensor mendeteksi gelombang P, lalu peringatan dikirim sebelum guncangan kuat tiba.",
+      "Di dekat episentrum ada blind zone: guncangan bisa tiba sebelum peringatan sempat diterima. Karena itu, begitu getaran terasa, langsung Drop, Cover, Hold On tanpa menunggu notifikasi.",
+      "SultengSiaga bukan sistem peringatan dini. Untuk peringatan resmi, ikuti BMKG dan InaEEWS.",
+    ],
+  },
+  {
     judul: "Evakuasi di sekolah/kampus",
     isi: [
       "Ikuti arahan guru/dosen dan petugas evakuasi; jangan panik dan jangan berdesakan di tangga.",
@@ -86,13 +95,47 @@ export default function Edukasi() {
           </section>
         ))}
       </div>
-      <p className="text-sm text-slate-500">
-        Sumber panduan resmi:{" "}
-        <a className="underline" href="https://www.bmkg.go.id" target="_blank" rel="noreferrer">bmkg.go.id</a>{" "}
-        dan{" "}
-        <a className="underline" href="https://www.bnpb.go.id" target="_blank" rel="noreferrer">bnpb.go.id</a>
-        . Peta risiko bencana resmi tersedia di InaRISK BNPB.
-      </p>
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 className="text-lg font-bold">Sumber & bacaan lanjutan</h2>
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
+          <li>
+            <a className="font-medium underline" href="https://www.bmkg.go.id/gempabumi/mitigasi/edukasi-gempabumi-tsunami" target="_blank" rel="noreferrer">
+              Edukasi Gempa Bumi dan Tsunami — BMKG
+            </a>{" "}
+            (buku, video, poster, dan panduan disabilitas resmi)
+          </li>
+          <li>
+            <a className="font-medium underline" href="https://inaeews.bmkg.go.id/materi-edukasi" target="_blank" rel="noreferrer">
+              Materi Edukasi InaEEWS — BMKG
+            </a>{" "}
+            (cara kerja peringatan dini, gelombang P & S, blind zone, Golden Time)
+          </li>
+          <li>
+            <a className="font-medium underline" href="https://inaeews.bmkg.go.id/" target="_blank" rel="noreferrer">
+              InaEEWS BMKG
+            </a>{" "}
+            (sistem peringatan dini gempa bumi Indonesia)
+          </li>
+          <li>
+            <a className="font-medium underline" href="https://www.seismicid.org/simulator.html" target="_blank" rel="noreferrer">
+              Simulator Gempa & Tsunami — SeismicID
+            </a>{" "}
+            (alat simulasi edukasi skenario gempa; bukan prakiraan dan bukan peringatan dini)
+          </li>
+          <li>
+            <a className="font-medium underline" href="https://geologi.esdm.go.id/" target="_blank" rel="noreferrer">
+              Badan Geologi — Kementerian ESDM
+            </a>{" "}
+            (informasi geologi dan kebencanaan geologi)
+          </li>
+          <li>
+            <a className="font-medium underline" href="https://www.bnpb.go.id" target="_blank" rel="noreferrer">
+              BNPB
+            </a>{" "}
+            dan peta risiko bencana resmi InaRISK.
+          </li>
+        </ul>
+      </section>
     </div>
   );
 }

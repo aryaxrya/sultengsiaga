@@ -10,7 +10,8 @@ langsung membuka dan memakai situs ini.
 
 ## Fitur
 
-- **Beranda** — gempa terbaru BMKG dan gempa dirasakan terdekat dari Palu.
+- **Beranda** — gempa terbaru BMKG, peta titik gempa (Leaflet + OpenStreetMap),
+  dan gempa dirasakan terdekat dari Palu.
 - **Info Gempa** — 15 gempa M5.0+ dan 15 gempa dirasakan terakhir dari data
   terbuka BMKG, lengkap dengan jarak episentrum dari Kota Palu.
 - **Edukasi** — panduan sebelum/saat/sesudah gempa, tanda-tanda tsunami, isi
@@ -52,7 +53,8 @@ Project ini dibuat sebagai portofolio mahasiswa S1 Sistem Informasi,
 Universitas Tadulako, yang terhubung dengan mata kuliah semester 4:
 Pemrograman Web, Big Data, Sistem Pendukung Cerdas, Data Sains, Kajian
 Lingkungan Hidup, Kewirausahaan, dan Manajemen Proyek Sistem Informasi.
-Rencana pengembangan dan pembagian tahap ada di [docs/RENCANA.md](docs/RENCANA.md).
+Rencana pengembangan dan pembagian tahap ada di [docs/RENCANA.md](docs/RENCANA.md),
+dan daftar sumber beserta lisensinya di [docs/REFERENSI.md](docs/REFERENSI.md).
 
 ## Lisensi
 

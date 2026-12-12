@@ -14,7 +14,7 @@
 - [x] Info Gempa: daftar M5.0+ dan gempa dirasakan dari BMKG
 - [x] Edukasi: sebelum/saat/sesudah gempa, tsunami, tas siaga, evakuasi
 - [x] Cek Kesiapsiagaan: skor SAW + rekomendasi prioritas perbaikan
-- [ ] Peta titik gempa (Leaflet + OpenStreetMap)
+- [x] Peta titik gempa (Leaflet + OpenStreetMap)
 - [ ] Perbandingan 1–3 gedung dengan peringkat prioritas perbaikan
 - [ ] Halaman metode SAW yang lebih rinci
 - [x] Deploy ke Vercel (https://sultengsiaga.vercel.app)

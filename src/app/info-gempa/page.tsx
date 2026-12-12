@@ -1,4 +1,5 @@
 import GempaCard from "@/components/GempaCard";
+import PetaGempaClient from "@/components/PetaGempaClient";
 import { gempaDirasakan, gempaM5 } from "@/lib/bmkg";
 
 export const revalidate = 300;
@@ -22,6 +23,17 @@ export default async function InfoGempa() {
           guncangan yang dirasakan di suatu tempat — keduanya berbeda.
         </p>
       </header>
+
+      <section>
+        <h2 className="text-xl font-bold">Peta titik gempa</h2>
+        <p className="mt-1 text-sm text-slate-500">
+          Gabungan gempa M5.0+ dan gempa dirasakan terakhir. Klik titik untuk
+          melihat magnitudo, kedalaman, dan jaraknya dari Palu.
+        </p>
+        <div className="mt-4">
+          <PetaGempaClient daftar={[...m5, ...dirasakan]} />
+        </div>
+      </section>
 
       <section>
         <h2 className="text-xl font-bold">15 gempa M5.0+ terakhir</h2>
