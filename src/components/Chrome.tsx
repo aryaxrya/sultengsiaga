@@ -59,6 +59,7 @@ export function Header() {
   ];
 
   return (
+    <>
     <header className="fixed inset-x-0 top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur transition-colors dark:border-slate-800 dark:bg-slate-950/90">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 lg:grid lg:grid-cols-[auto_1fr_auto]">
         <Link
@@ -140,6 +141,7 @@ export function Header() {
           })}
         </nav>
       </div>
+    </header>
       <div
         aria-hidden={!menuTerbuka}
         onClick={() => setMenuTerbuka(false)}
@@ -251,7 +253,7 @@ export function Header() {
           </div>
         </div>
       </aside>
-    </header>
+    </>
   );
 }
 
