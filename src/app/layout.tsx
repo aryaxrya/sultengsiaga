@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -24,8 +25,14 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-900 antialiased">
         <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
-            <Link href="/" className="text-lg font-extrabold tracking-tight">
-              Sulteng<span className="text-red-600">Siaga</span>
+            <Link
+              href="/"
+              className="flex items-center gap-2 text-lg font-extrabold tracking-tight"
+            >
+              <Logo />
+              <span>
+                Sulteng<span className="text-red-600">Siaga</span>
+              </span>
             </Link>
             <nav className="flex flex-wrap gap-1 text-sm">
               {NAV.map((item) => (
