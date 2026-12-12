@@ -51,7 +51,7 @@ const id = {
     badge: "Data resmi BMKG · diperbarui berkala",
     judul: "Info gempa dan kesiapsiagaan untuk Sulawesi Tengah",
     deskripsi:
-      "Dashboard publik berbasis data resmi BMKG. Tanpa login, tanpa notifikasi — cukup buka, baca, dan siapkan diri. Dilengkapi edukasi kebencanaan dan cek kesiapsiagaan sekolah/kampus.",
+      "Dashboard publik berbasis data resmi BMKG untuk memantau gempa terkini, belajar kesiapsiagaan, dan menilai kesiapan gedung sekolah/kampus di Sulawesi Tengah.",
     tombolInfo: "Lihat Info Gempa",
     tombolCek: "Cek Kesiapsiagaan",
     petaSulteng: "Peta Sulawesi Tengah · Palu",
@@ -396,7 +396,7 @@ const en: Teks = {
     badge: "Official BMKG data · updated regularly",
     judul: "Earthquake information and preparedness for Central Sulawesi",
     deskripsi:
-      "A public dashboard powered by official BMKG data. No login, no notifications — just open it, read, and get prepared. Includes disaster education and a school/campus building preparedness check.",
+      "A public dashboard powered by official BMKG data to monitor the latest earthquakes, learn preparedness, and assess school/campus building readiness in Central Sulawesi.",
     tombolInfo: "See Earthquake Info",
     tombolCek: "Check Preparedness",
     petaSulteng: "Map of Central Sulawesi · Palu",

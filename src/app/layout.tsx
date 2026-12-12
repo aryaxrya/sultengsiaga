@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://sultengsiaga.vercel.app"),
   title: "SultengSiaga — Info Gempa & Kesiapsiagaan Sulawesi Tengah",
   description:
-    "Dashboard publik informasi gempa BMKG, edukasi kebencanaan, dan cek kesiapsiagaan sekolah/kampus di Sulawesi Tengah. Tanpa login, gratis untuk masyarakat.",
+    "Dashboard publik informasi gempa BMKG, edukasi kebencanaan, dan cek kesiapsiagaan sekolah/kampus di Sulawesi Tengah.",
   openGraph: {
     type: "website",
     locale: "id_ID",
