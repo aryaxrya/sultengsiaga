@@ -322,23 +322,16 @@ export default function Ilustrasi({
 }
 
 export function PetaSulteng({ judul }: { judul: string }) {
-  // Outline Provinsi Sulawesi Tengah digambar manual mengikuti peta acuan:
-  // lengan utara Toli-Toli/Buol, pantai barat sempit Parigi Moutong/Donggala,
-  // Palu/Sigi, Poso, Teluk Tomini + Togean, lengan timur Banggai,
-  // Banggai Kepulauan, dan ekor Morowali menjulur ke selatan.
+  // Outline Provinsi Sulawesi Tengah ditelusuri dari peta acuan yang diberikan
+  // arya (siluet provinsi: lengan utara Toli-Toli/Buol, pantai barat sempit
+  // Parigi Moutong/Donggala, Palu/Sigi, Poso, Teluk Tomini + Togean, lengan
+  // timur Banggai, Banggai Kepulauan, ekor Morowali ke selatan), lalu
+  // disederhanakan menjadi path SVG.
   const kota = [
-    { nama: "Toli-Toli", x: 92, y: 30, lx: 8, ly: 24, terang: true },
-    { nama: "Poso", x: 88, y: 162, lx: 96, ly: 166, terang: false },
-    { nama: "Luwuk", x: 206, y: 138, lx: 196, ly: 100, terang: true },
-    { nama: "Morowali", x: 140, y: 224, lx: 168, ly: 228, terang: true },
-  ];
-  const pulau = [
-    { cx: 132, cy: 94, rx: 10, ry: 5 },
-    { cx: 150, cy: 90, rx: 8, ry: 4 },
-    { cx: 204, cy: 172, rx: 10, ry: 7 },
-    { cx: 224, cy: 186, rx: 8, ry: 6 },
-    { cx: 236, cy: 206, rx: 6, ry: 5 },
-    { cx: 218, cy: 210, rx: 5, ry: 4 },
+    { nama: "Toli-Toli", x: 74, y: 30, lx: 30, ly: 20 },
+    { nama: "Poso", x: 100, y: 169, lx: 108, ly: 173 },
+    { nama: "Luwuk", x: 217, y: 130, lx: 205, ly: 118 },
+    { nama: "Morowali", x: 143, y: 218, lx: 168, ly: 222 },
   ];
   return (
     <div
@@ -346,7 +339,7 @@ export function PetaSulteng({ judul }: { judul: string }) {
       role="img"
       aria-label={judul}
     >
-      <svg viewBox="0 0 260 300" className="h-72 w-full lg:h-80" aria-hidden="true">
+      <svg viewBox="0 0 280 300" className="h-72 w-full lg:h-80" aria-hidden="true">
         <defs>
           <linearGradient id="peta-sulteng-darat" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#f8fafc" />
@@ -358,40 +351,38 @@ export function PetaSulteng({ judul }: { judul: string }) {
           </radialGradient>
         </defs>
         {Array.from({ length: 7 }, (_, i) => (
-          <line key={`v${i}`} x1={20 + i * 38} y1="8" x2={20 + i * 38} y2="292" stroke="#ffffff" strokeOpacity="0.07" />
+          <line key={`v${i}`} x1={20 + i * 40} y1="8" x2={20 + i * 40} y2="292" stroke="#ffffff" strokeOpacity="0.07" />
         ))}
         {Array.from({ length: 8 }, (_, i) => (
-          <line key={`h${i}`} x1="8" y1={18 + i * 38} x2="252" y2={18 + i * 38} stroke="#ffffff" strokeOpacity="0.07" />
+          <line key={`h${i}`} x1="8" y1={18 + i * 38} x2="272" y2={18 + i * 38} stroke="#ffffff" strokeOpacity="0.07" />
         ))}
-        <path
-          d="M78 28 L92 12 L104 18 L108 36 L122 24 L148 16 L168 28 L156 44 L132 50 L114 62 L100 78 L90 94 L94 108 L126 114 L170 106 L206 110 L228 124 L230 142 L214 158 L190 156 L172 170 L158 188 L146 216 L148 246 L162 272 L154 292 L136 270 L122 238 L112 208 L100 192 L78 196 L64 174 L58 148 L46 134 L50 116 L48 100 L54 76 L62 48 Z"
-          fill="url(#peta-sulteng-darat)"
-          stroke="#94a3b8"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        {pulau.map((pl) => (
-          <ellipse key={`${pl.cx}-${pl.cy}`} cx={pl.cx} cy={pl.cy} rx={pl.rx} ry={pl.ry} fill="#cbd5e1" stroke="#94a3b8" strokeWidth="1.5" />
-        ))}
-        <ellipse cx="72" cy="138" rx="42" ry="44" fill="url(#peta-sulteng-sorot)" />
+        <g fill="url(#peta-sulteng-darat)" stroke="#94a3b8" strokeWidth="1.2" strokeLinejoin="round">
+        <path d="M87.1 8.0L89.6 9.8L100.0 11.1L108.0 16.0L111.1 14.1L116.6 14.1L119.7 11.1L120.3 14.1L118.5 15.4L117.9 19.1L122.8 24.0L127.1 25.8L133.2 25.2L133.9 24.0L141.8 23.4L143.7 24.6L146.8 23.4L149.2 25.2L148.6 27.1L152.3 26.4L153.5 24.6L159.7 27.1L161.5 26.4L153.5 28.9L149.2 34.4L142.5 29.5L133.2 34.4L124.6 35.7L121.6 38.1L114.2 36.9L114.2 40.0L111.7 41.2L107.4 40.0L104.3 42.4L103.1 47.3L109.9 52.9L113.6 53.5L113.0 58.4L108.6 57.8L104.3 59.6L103.1 62.1L100.0 62.7L95.1 60.9L87.7 62.7L85.3 60.3L80.4 59.6L76.1 56.6L65.0 56.6L54.6 61.5L44.7 75.0L42.9 86.7L39.2 89.1L39.2 94.1L37.3 95.9L37.3 101.4L41.0 109.4L39.8 113.7L41.0 123.0L54.6 139.5L60.7 137.7L63.8 142.0L66.2 142.0L70.5 148.8L69.3 156.1L73.6 159.8L73.6 162.9L76.1 166.0L80.4 162.9L84.7 162.3L85.3 165.4L90.8 166.0L93.3 164.8L97.6 167.2L100.0 166.6L104.3 160.5L106.2 153.7L111.1 147.5L119.7 140.2L120.9 136.5L127.1 134.6L128.9 131.6L131.4 132.2L130.8 136.5L134.5 139.5L147.4 141.4L150.5 138.3L156.0 139.5L159.1 135.9L159.1 132.2L161.5 130.3L174.4 129.7L175.7 128.5L183.6 129.7L185.5 128.5L187.9 130.9L191.6 131.6L194.1 129.7L202.1 129.1L202.7 127.3L194.7 125.4L191.6 123.0L192.9 121.7L194.1 123.6L196.6 121.1L200.2 121.7L200.9 120.5L204.5 121.7L209.5 119.3L210.1 117.4L226.7 119.9L230.4 122.3L229.1 124.2L231.0 126.0L232.2 125.4L231.6 131.6L232.8 132.2L229.7 134.6L228.5 142.6L226.7 144.5L221.8 144.5L216.8 139.5L215.0 139.5L215.6 135.9L213.8 133.4L209.5 137.1L196.6 138.3L194.7 140.8L195.3 143.2L191.6 146.9L191.0 150.0L187.9 150.6L186.1 155.5L182.4 157.4L182.4 159.8L178.1 162.9L172.6 170.3L162.7 176.4L152.3 177.0L146.8 181.4L141.8 182.0L139.4 183.8L136.9 191.2L132.6 195.5L125.2 196.1L119.1 191.2L120.3 189.3L119.1 188.1L114.8 188.1L113.0 186.3L110.5 187.5L110.5 190.0L114.2 191.2L111.7 194.9L113.6 196.1L114.8 193.6L117.3 193.6L117.9 195.5L118.5 194.3L118.5 197.3L122.2 201.6L124.0 201.6L125.9 209.0L130.8 209.6L132.0 208.4L140.6 215.8L152.3 236.1L150.5 238.5L155.4 243.4L160.9 245.3L162.7 249.6L164.6 248.4L168.3 250.2L164.6 257.0L172.0 263.7L174.4 262.5L178.1 265.6L174.4 266.8L175.0 271.1L170.1 268.6L168.3 271.1L167.0 269.9L168.3 265.0L162.7 263.1L160.3 260.6L160.9 257.6L156.6 256.3L154.1 252.7L144.3 254.5L133.9 250.8L132.0 245.9L135.1 244.1L134.5 242.2L136.9 239.7L138.2 234.8L133.2 229.3L130.8 229.3L128.9 226.2L125.2 226.8L119.1 221.9L108.6 219.5L103.7 220.1L98.8 213.9L95.7 214.5L86.5 210.9L77.3 211.5L69.9 205.9L60.1 193.0L56.4 202.3L52.7 200.4L47.8 201.0L38.0 196.7L35.5 197.3L33.7 201.0L30.6 201.6L29.4 196.7L30.0 186.3L28.1 186.3L24.4 182.6L22.0 176.4L18.9 173.4L19.5 167.8L15.8 164.8L9.1 167.8L10.3 166.0L6.0 162.9L7.2 159.2L12.8 153.1L12.8 150.6L15.2 150.6L12.1 143.2L12.1 134.0L15.2 132.8L19.5 127.9L18.3 125.4L22.6 122.3L27.5 134.6L29.4 135.9L30.6 133.4L29.4 126.0L26.3 123.0L23.2 110.7L23.2 105.7L26.9 96.5L26.3 92.8L20.1 93.4L14.6 86.1L17.7 86.1L18.3 84.2L22.6 87.3L25.0 91.6L28.1 91.0L30.6 86.7L30.6 81.2L25.7 76.2L24.4 72.5L31.8 72.5L28.7 67.0L31.2 62.7L30.0 60.3L31.2 57.8L36.7 58.4L39.8 55.9L38.0 49.2L39.2 44.9L46.6 43.0L50.9 40.0L50.3 35.0L53.3 29.5L57.0 29.5L55.8 36.9L57.0 38.1L58.2 36.3L59.5 40.6L67.5 40.6L69.9 43.0L73.0 32.6L76.7 28.9L79.1 29.5L81.0 26.4L82.8 26.4L81.0 22.8L81.6 19.7L84.1 18.5L82.8 10.5L87.1 10.5L87.1 8.0Z" />
+        <path d="M216.2 150.6L218.1 150.6L221.1 154.9L217.5 159.8L221.1 164.1L223.0 159.8L225.4 158.6L223.6 158.0L223.0 155.5L223.0 153.1L224.8 151.8L225.4 157.4L227.9 154.9L230.4 154.9L229.7 156.1L231.6 157.4L232.8 155.5L238.4 158.0L236.5 167.8L232.8 171.5L230.4 172.1L228.5 170.3L227.3 172.1L227.3 169.7L224.2 165.4L221.8 167.8L220.5 173.4L221.8 178.3L220.5 178.9L219.9 176.4L215.6 178.3L212.5 176.4L217.5 171.5L216.2 159.8L215.0 159.2L209.5 165.4L207.0 171.5L200.2 176.4L197.2 170.3L195.3 169.7L195.3 162.9L197.2 158.0L201.5 152.5L203.9 152.5L205.2 154.3L213.2 151.2L215.0 153.7L216.2 150.6Z" />
+        <path d="M155.4 99.0L157.8 100.2L156.0 100.8L159.1 107.0L157.8 109.4L156.0 110.7L147.4 109.4L144.3 116.2L135.7 113.7L133.2 117.4L130.8 118.0L130.2 115.6L132.0 115.0L132.6 112.5L136.3 111.3L136.9 109.4L139.4 109.4L140.0 107.6L143.1 108.2L141.2 105.1L149.2 103.3L150.5 105.7L152.3 105.7L152.3 103.9L153.5 105.1L155.4 102.1L152.3 100.2L155.4 99.0Z" />
+        <path d="M237.1 169.1L239.0 172.7L238.4 175.2L242.0 176.4L241.4 182.0L239.6 183.2L234.7 182.6L234.1 180.1L235.3 175.8L234.1 173.4L237.1 169.1Z" />
+        <path d="M250.0 191.2L255.0 195.5L256.2 199.8L258.0 199.2L256.8 201.6L259.9 204.7L256.8 203.5L255.6 204.7L256.8 203.5L255.0 202.9L255.0 199.2L253.7 200.4L252.5 199.2L250.0 202.3L249.4 199.8L251.9 198.6L250.0 191.2Z" />
+        <path d="M164.0 97.1L172.0 100.8L172.6 107.0L167.7 100.8L165.2 100.2L165.8 102.1L164.0 102.7L159.1 100.8L159.7 98.4L162.1 97.7L162.7 99.6L164.0 97.1Z" />
+        <path d="M211.9 185.7L214.4 186.3L215.6 188.7L215.0 191.2L210.1 194.3L211.9 185.7Z" />
+        <path d="M215.0 287.1L216.2 287.1L216.8 290.8L211.9 291.4L209.5 289.5L215.0 287.1Z" />
+        <path d="M129.5 92.2L130.8 92.8L130.8 96.5L127.7 97.7L125.9 94.7L129.5 92.2Z" />
+        <path d="M227.9 180.1L229.1 182.6L224.2 186.9L222.4 186.9L227.9 180.1Z" />
+        <path d="M245.7 191.2L248.8 193.6L248.2 196.7L244.5 193.0L244.5 196.7L242.7 196.1L245.7 191.2Z" />
+        <path d="M168.3 255.1L170.7 255.7L171.4 257.6L173.2 256.3L174.4 258.8L172.0 258.8L168.3 255.1Z" />
+        </g>
+        <ellipse cx="42" cy="140" rx="40" ry="42" fill="url(#peta-sulteng-sorot)" />
         {kota.map((k) => (
           <g key={k.nama}>
-            <circle cx={k.x} cy={k.y} r="3" fill="#334155" />
-            <text
-              x={k.lx}
-              y={k.ly}
-              fontSize="11"
-              fontWeight="700"
-              fill={k.terang ? "#ffffff" : "#334155"}
-            >
+            <circle cx={k.x} cy={k.y} r="3" fill="#334155" stroke="#ffffff" strokeWidth="1" />
+            <text x={k.lx} y={k.ly} fontSize="11" fontWeight="700" fill="#ffffff">
               {k.nama}
             </text>
           </g>
         ))}
-        <circle cx="54" cy="130" r="16" fill="none" stroke="#ef4444" strokeWidth="2" className="animasi-cincin" />
-        <circle cx="54" cy="130" r="9" fill="none" stroke="#f87171" strokeWidth="2" className="animasi-cincin" />
-        <circle cx="54" cy="130" r="4.5" fill="#dc2626" stroke="#ffffff" strokeWidth="2" />
-        <text x="12" y="122" fontSize="12" fontWeight="800" fill="#ffffff">
+        <circle cx="35" cy="138" r="16" fill="none" stroke="#ef4444" strokeWidth="2" className="animasi-cincin" />
+        <circle cx="35" cy="138" r="9" fill="none" stroke="#f87171" strokeWidth="2" className="animasi-cincin" />
+        <circle cx="35" cy="138" r="4.5" fill="#dc2626" stroke="#ffffff" strokeWidth="2" />
+        <text x="6" y="128" fontSize="12" fontWeight="800" fill="#ffffff">
           Palu
         </text>
       </svg>
