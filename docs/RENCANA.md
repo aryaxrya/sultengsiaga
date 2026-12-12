@@ -17,7 +17,8 @@
 - [ ] Peta titik gempa (Leaflet + OpenStreetMap)
 - [ ] Perbandingan 1–3 gedung dengan peringkat prioritas perbaikan
 - [ ] Halaman metode SAW yang lebih rinci
-- [ ] Deploy ke Vercel dan rilis v1.0.0
+- [x] Deploy ke Vercel (https://sultengsiaga.vercel.app)
+- [ ] Rilis v1.0.0
 
 ## Pengembangan semester 4
 

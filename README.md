@@ -6,6 +6,8 @@ sekolah/kampus di Sulawesi Tengah.
 **Tanpa login, tanpa notifikasi, gratis untuk masyarakat.** Siapa pun bisa
 langsung membuka dan memakai situs ini.
 
+**Live:** https://sultengsiaga.vercel.app
+
 ## Fitur
 
 - **Beranda** — gempa terbaru BMKG dan gempa dirasakan terdekat dari Palu.
