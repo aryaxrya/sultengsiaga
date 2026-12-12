@@ -11,13 +11,13 @@ const CONTOH = [
   {
     nama: "Gedung A (contoh)",
     nilai: [3, 3, 2, 2, 3, 2, 3],
-    skor: 87,
+    skor: 80,
     kategori: "Siap",
   },
   {
     nama: "Gedung B (contoh)",
     nilai: [2, 1, 1, 1, 2, 1, 2],
-    skor: 48,
+    skor: 23,
     kategori: "Perlu perhatian",
   },
 ];
@@ -82,20 +82,32 @@ export default function Metode() {
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="text-lg font-bold">3. Normalisasi dan skor akhir</h2>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
-          Untuk kriteria benefit, normalisasi SAW adalah{" "}
-          <code className="rounded bg-slate-100 px-1.5 py-0.5">r = x / x<sub>maks</sub></code>.
-          Karena skala penilaian tetap 1–3, nilai maksimumnya selalu 3,
-          sehingga:
+          SultengSiaga memakai SAW dengan <strong>referensi ideal</strong>:
+          nilai dinormalisasi terhadap kondisi ideal (nilai 3), bukan
+          terhadap gedung terbaik di antara yang dibandingkan. Dengan begitu
+          skor satu gedung tidak berubah hanya karena gedung pembandingnya
+          berbeda, dan gedung yang buruk tidak bisa tampak sempurna hanya
+          karena lawannya lebih buruk.
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          Karena skala penilaiannya 1–3, normalisasinya{" "}
+          <code className="rounded bg-slate-100 px-1.5 py-0.5">r = (nilai − 1) / 2</code>{" "}
+          sehingga 1→0, 2→0,5, dan 3→1. Skor akhirnya:
         </p>
         <p className="mt-3 rounded-xl bg-slate-50 p-4 text-center font-mono text-sm">
-          Skor = Σ (bobot<sub>j</sub> × nilai<sub>j</sub> / 3) × 100
+          Skor = Σ (bobot<sub>j</sub> × (nilai<sub>j</sub> − 1) / 2) × 100
         </p>
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
-          Hasilnya skor 0–100. Kategorinya: <strong>≥80 Siap</strong>,{" "}
+          Hasilnya skor 0–100: semua kriteria &quot;belum ada&quot; = 0, semua
+          &quot;ada sebagian&quot; = 50, semua &quot;ada &amp; terawat/rutin&quot;
+          = 100. Kategorinya: <strong>≥80 Siap</strong>,{" "}
           <strong>55–79 Cukup siap</strong>, dan{" "}
-          <strong>&lt;55 Perlu perhatian</strong>. Saat membandingkan beberapa
-          gedung, gedung dengan skor terendah diprioritaskan untuk diperbaiki
-          lebih dulu, dan rekomendasi diambil dari kriteria terlemahnya.
+          <strong>&lt;55 Perlu perhatian</strong> — jadi gedung yang semuanya
+          baru &quot;ada sebagian&quot; masih masuk Perlu perhatian. Saat
+          membandingkan beberapa gedung, gedung dengan skor terendah
+          diprioritaskan untuk diperbaiki lebih dulu, dan rekomendasinya
+          diurutkan dari defisit terbobot terbesar:{" "}
+          <code className="rounded bg-slate-100 px-1.5 py-0.5">bobot × (3 − nilai) / 2</code>.
         </p>
       </section>
 
@@ -135,10 +147,11 @@ export default function Metode() {
           </table>
         </div>
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
-          Gedung A: (0,20×3/3) + (0,15×3/3) + (0,20×2/3) + (0,10×2/3) +
-          (0,15×3/3) + (0,10×2/3) + (0,10×3/3) = 0,867 →{" "}
-          <strong>skor 87 (Siap)</strong>. Gedung B menghasilkan 0,483 →{" "}
-          <strong>skor 48 (Perlu perhatian)</strong>, sehingga Gedung B
+          Gedung A: (0,20×1) + (0,15×1) + (0,20×0,5) + (0,10×0,5) + (0,15×1) +
+          (0,10×0,5) + (0,10×1) = 0,80 → <strong>skor 80 (Siap)</strong>.
+          Gedung B: (0,20×0,5) + (0,15×0) + (0,20×0) + (0,10×0) + (0,15×0,5) +
+          (0,10×0) + (0,10×0,5) = 0,225 →{" "}
+          <strong>skor 23 (Perlu perhatian)</strong>, sehingga Gedung B
           diprioritaskan untuk diperbaiki lebih dulu.
         </p>
       </section>

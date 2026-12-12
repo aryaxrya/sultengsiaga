@@ -9,8 +9,11 @@ export type Kriteria = {
 /**
  * Kriteria kesiapsiagaan gedung sekolah/kampus.
  * Skor tiap kriteria: 1 = belum ada, 2 = ada sebagian, 3 = ada dan terawat/rutin.
- * Skor akhir memakai pembobotan SAW (Simple Additive Weighting):
- * skor = Σ (bobot × nilai ternormalisasi) × 100, nilai ternormalisasi = skor/3.
+ * Skor akhir memakai pembobotan SAW (Simple Additive Weighting) dengan
+ * referensi ideal: skor = Σ (bobot × r) × 100, r = (nilai − 1) / 2,
+ * sehingga 1→0, 2→0,5, 3→1 dan rentang skor benar-benar 0–100.
+ * Normalisasi terhadap nilai ideal (3), bukan gedung pembanding, agar skor
+ * tidak berubah hanya karena lawannya berbeda.
  */
 export const KRITERIA: Kriteria[] = [
   {
@@ -74,7 +77,7 @@ export const KRITERIA: Kriteria[] = [
 export type HasilKesiapsiagaan = {
   skor: number; // 0-100
   kategori: "Perlu perhatian" | "Cukup siap" | "Siap";
-  terlemah: Kriteria[]; // kriteria dengan skor terendah, untuk rekomendasi
+  terlemah: Kriteria[]; // kriteria defisit terbobot terbesar, untuk rekomendasi
 };
 
 export function hitungKesiapsiagaan(
@@ -83,13 +86,17 @@ export function hitungKesiapsiagaan(
   let total = 0;
   for (const k of KRITERIA) {
     const nilai = jawaban[k.id] ?? 1;
-    total += k.bobot * (nilai / 3);
+    total += k.bobot * ((nilai - 1) / 2);
   }
-  const skor = Math.round(total * 100);
+  // +1e-9: hindari 22,499999… akibat floating point membulat ke bawah.
+  const skor = Math.round(total * 100 + 1e-9);
   const kategori =
     skor >= 80 ? "Siap" : skor >= 55 ? "Cukup siap" : "Perlu perhatian";
+  // Prioritas perbaikan: defisit terbobot terbesar lebih dulu.
+  const defisit = (k: Kriteria) =>
+    (k.bobot * (3 - (jawaban[k.id] ?? 1))) / 2;
   const terlemah = [...KRITERIA]
-    .sort((a, b) => (jawaban[a.id] ?? 1) - (jawaban[b.id] ?? 1))
+    .sort((a, b) => defisit(b) - defisit(a))
     .filter((k) => (jawaban[k.id] ?? 1) < 3)
     .slice(0, 3);
   return { skor, kategori, terlemah };
