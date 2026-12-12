@@ -55,6 +55,36 @@ export function GelombangSeismik({ className = "" }: { className?: string }) {
   );
 }
 
+
+/** Orang berlari: kepala, badan condong, lengan & kaki jelas terbaca. */
+function OrangBerlari({
+  x,
+  y,
+  skala = 1,
+  warna,
+  kelas = "",
+}: {
+  x: number;
+  y: number;
+  skala?: number;
+  warna: string;
+  kelas?: string;
+}) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${skala})`} className={kelas}>
+      <circle cx="7" cy="-27" r="6.5" fill="#fbbf24" />
+      <path
+        d="M3 -20 L-3 -5 M1 -16 L12 -11 L18 -17 M1 -16 L-11 -9 M-3 -5 L8 3 L7 14 M-3 -5 L-13 1 L-19 -5"
+        fill="none"
+        stroke={warna}
+        strokeWidth="5.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </g>
+  );
+}
+
 function Adegan({ jenis }: { jenis: JenisIlustrasi }) {
   switch (jenis) {
     case "sebelum":
@@ -133,31 +163,35 @@ function Adegan({ jenis }: { jenis: JenisIlustrasi }) {
         </g>
       );
     case "tsunami":
-      // Gelombang besar + panah ke tempat tinggi
+      // Gelombang besar dari laut -> pantai -> orang berlari naik ke bukit aman
       return (
         <g>
           <path
-            d="M20 150 C50 80 95 45 140 62 C105 72 92 95 100 118 C80 100 55 112 48 150 Z"
+            d="M8 156 C14 92 48 42 104 34 C76 52 66 78 78 104 C60 84 34 96 30 130 C28 142 30 150 34 156 Z"
             fill="#2563eb"
             className="animasi-goyang"
           />
           <path
-            d="M20 150 C70 128 120 142 175 132 C225 123 265 136 300 128 V156 H20 Z"
+            d="M8 156 C40 140 74 150 108 142 L150 156 Z"
             fill="#38bdf8"
-            opacity="0.8"
+            opacity="0.85"
           />
-          <path d="M205 150 L262 92 L300 150 Z" fill="#16a34a" />
+          <path d="M96 156 L196 156 L262 84 L312 156 Z" fill="#16a34a" />
+          <path d="M196 156 L262 84 L312 156 L262 156 Z" fill="#15803d" opacity="0.55" />
           <path
-            d="M196 118 q34 -34 62 -30"
+            d="M128 148 C172 132 214 108 248 88"
             fill="none"
             stroke="#dc2626"
-            strokeWidth="6"
+            strokeWidth="5"
             strokeLinecap="round"
-            strokeDasharray="2 12"
+            strokeDasharray="2 11"
             className="animasi-gelombang"
           />
-          <path d="M246 76 l16 10 l-18 6 Z" fill="#dc2626" />
-          <circle cx="262" cy="84" r="7" fill="#fbbf24" />
+          <path d="M240 78 l16 4 l-10 13 Z" fill="#dc2626" />
+          <OrangBerlari x={168} y={126} warna="#7c2d12" kelas="animasi-naik-turun" />
+          <OrangBerlari x={208} y={104} skala={0.85} warna="#1e3a8a" />
+          <rect x="258" y="42" width="5" height="44" rx="2.5" fill="#14532d" />
+          <path d="M263 44 h34 l-10 11 l10 11 h-34 Z" fill="#dc2626" className="animasi-goyang" />
         </g>
       );
     case "tas":
@@ -215,47 +249,53 @@ function Adegan({ jenis }: { jenis: JenisIlustrasi }) {
         </g>
       );
     case "evakuasi":
-      // Gedung sekolah + rambu jalur keluar
+      // Gedung sekolah, siswa keluar lewat pintu mengikuti jalur ke titik kumpul
       return (
         <g>
-          <rect x="58" y="58" width="118" height="94" rx="5" fill="#65a30d" />
-          <path d="M48 62 L117 28 L186 62 Z" fill="#3f6212" />
-          {[0, 1, 2].map((r) =>
+          <rect x="34" y="62" width="104" height="92" rx="5" fill="#65a30d" />
+          <path d="M26 66 L86 32 L146 66 Z" fill="#3f6212" />
+          {[0, 1].map((r) =>
             [0, 1, 2].map((c) => (
               <rect
                 key={`${r}-${c}`}
-                x={72 + c * 36}
-                y={72 + r * 26}
-                width="22"
+                x={46 + c * 32}
+                y={76 + r * 26}
+                width="20"
                 height="16"
                 rx="3"
                 fill="#ecfccb"
               />
             )),
           )}
-          <g className="animasi-naik-turun">
-            <rect x="206" y="66" width="74" height="44" rx="8" fill="#16a34a" />
-            <circle cx="228" cy="84" r="7" fill="#f0fdf4" />
+          <rect x="72" y="118" width="28" height="36" rx="3" fill="#365314" />
+          <path d="M100 118 l14 6 v30 h-14 Z" fill="#a3e635" />
+          <g>
+            <rect x="108" y="92" width="40" height="22" rx="5" fill="#16a34a" />
             <path
-              d="M222 104 l8 -12 l10 6 l12 -2 M232 98 l-2 10 M240 98 l8 8"
+              d="M118 103 h18 M130 96 l7 7 l-7 7"
               fill="none"
               stroke="#f0fdf4"
-              strokeWidth="5"
+              strokeWidth="4"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <path d="M258 80 h14 M266 72 l8 8 l-8 8" fill="none" stroke="#f0fdf4" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
           </g>
           <path
-            d="M96 152 C140 138 190 140 236 126"
+            d="M104 156 C150 146 196 146 238 154"
             fill="none"
             stroke="#16a34a"
             strokeWidth="5"
             strokeLinecap="round"
-            strokeDasharray="2 12"
+            strokeDasharray="2 11"
             className="animasi-gelombang"
           />
-          <rect x="40" y="152" width="240" height="6" rx="3" fill="#65a30d" opacity="0.35" />
+          <OrangBerlari x={132} y={140} skala={0.9} warna="#7c2d12" kelas="animasi-naik-turun" />
+          <OrangBerlari x={178} y={138} skala={0.9} warna="#1e3a8a" />
+          <OrangBerlari x={220} y={140} skala={0.9} warna="#581c87" kelas="animasi-naik-turun" />
+          <ellipse cx="272" cy="156" rx="34" ry="6" fill="#16a34a" opacity="0.3" />
+          <rect x="269" y="96" width="5" height="58" rx="2.5" fill="#14532d" />
+          <path d="M274 98 h36 l-11 12 l11 12 h-36 Z" fill="#0284c7" className="animasi-goyang" />
+          <rect x="24" y="156" width="272" height="6" rx="3" fill="#65a30d" opacity="0.35" />
         </g>
       );
   }
@@ -282,11 +322,23 @@ export default function Ilustrasi({
 }
 
 export function PetaSulteng({ judul }: { judul: string }) {
+  // Outline Provinsi Sulawesi Tengah digambar manual mengikuti peta acuan:
+  // lengan utara Toli-Toli/Buol, pantai barat sempit Parigi Moutong/Donggala,
+  // Palu/Sigi, Poso, Teluk Tomini + Togean, lengan timur Banggai,
+  // Banggai Kepulauan, dan ekor Morowali menjulur ke selatan.
   const kota = [
-    { nama: "Tolitoli", x: 66, y: 52 },
-    { nama: "Poso", x: 104, y: 92 },
-    { nama: "Luwuk", x: 158, y: 68 },
-    { nama: "Morowali", x: 134, y: 108 },
+    { nama: "Toli-Toli", x: 92, y: 30, lx: 8, ly: 24, terang: true },
+    { nama: "Poso", x: 88, y: 162, lx: 96, ly: 166, terang: false },
+    { nama: "Luwuk", x: 206, y: 138, lx: 196, ly: 100, terang: true },
+    { nama: "Morowali", x: 140, y: 224, lx: 168, ly: 228, terang: true },
+  ];
+  const pulau = [
+    { cx: 132, cy: 94, rx: 10, ry: 5 },
+    { cx: 150, cy: 90, rx: 8, ry: 4 },
+    { cx: 204, cy: 172, rx: 10, ry: 7 },
+    { cx: 224, cy: 186, rx: 8, ry: 6 },
+    { cx: 236, cy: 206, rx: 6, ry: 5 },
+    { cx: 218, cy: 210, rx: 5, ry: 4 },
   ];
   return (
     <div
@@ -294,43 +346,52 @@ export function PetaSulteng({ judul }: { judul: string }) {
       role="img"
       aria-label={judul}
     >
-      <svg viewBox="0 0 240 200" className="h-52 w-full lg:h-60" aria-hidden="true">
+      <svg viewBox="0 0 260 300" className="h-72 w-full lg:h-80" aria-hidden="true">
         <defs>
           <linearGradient id="peta-sulteng-darat" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#f8fafc" />
             <stop offset="1" stopColor="#cbd5e1" />
           </linearGradient>
           <radialGradient id="peta-sulteng-sorot" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0" stopColor="#ef4444" stopOpacity="0.55" />
+            <stop offset="0" stopColor="#ef4444" stopOpacity="0.5" />
             <stop offset="1" stopColor="#ef4444" stopOpacity="0" />
           </radialGradient>
         </defs>
         {Array.from({ length: 7 }, (_, i) => (
-          <line key={`v${i}`} x1={20 + i * 34} y1="8" x2={20 + i * 34} y2="192" stroke="#ffffff" strokeOpacity="0.07" />
+          <line key={`v${i}`} x1={20 + i * 38} y1="8" x2={20 + i * 38} y2="292" stroke="#ffffff" strokeOpacity="0.07" />
         ))}
-        {Array.from({ length: 6 }, (_, i) => (
-          <line key={`h${i}`} x1="8" y1={18 + i * 34} x2="232" y2={18 + i * 34} stroke="#ffffff" strokeOpacity="0.07" />
+        {Array.from({ length: 8 }, (_, i) => (
+          <line key={`h${i}`} x1="8" y1={18 + i * 38} x2="252" y2={18 + i * 38} stroke="#ffffff" strokeOpacity="0.07" />
         ))}
         <path
-          d="M38 78 58 62l24-4 22-20 34-14 38-6 28 10-16 14-38 8-26 12 18 14 26 28-14 12-32-24-14 16 4 34-18 24-18-28-6-30-22 8-20-18 14-10Z"
+          d="M78 28 L92 12 L104 18 L108 36 L122 24 L148 16 L168 28 L156 44 L132 50 L114 62 L100 78 L90 94 L94 108 L126 114 L170 106 L206 110 L228 124 L230 142 L214 158 L190 156 L172 170 L158 188 L146 216 L148 246 L162 272 L154 292 L136 270 L122 238 L112 208 L100 192 L78 196 L64 174 L58 148 L46 134 L50 116 L48 100 L54 76 L62 48 Z"
           fill="url(#peta-sulteng-darat)"
           stroke="#94a3b8"
           strokeWidth="2"
           strokeLinejoin="round"
         />
-        <ellipse cx="86" cy="84" rx="46" ry="38" fill="url(#peta-sulteng-sorot)" />
+        {pulau.map((pl) => (
+          <ellipse key={`${pl.cx}-${pl.cy}`} cx={pl.cx} cy={pl.cy} rx={pl.rx} ry={pl.ry} fill="#cbd5e1" stroke="#94a3b8" strokeWidth="1.5" />
+        ))}
+        <ellipse cx="72" cy="138" rx="42" ry="44" fill="url(#peta-sulteng-sorot)" />
         {kota.map((k) => (
           <g key={k.nama}>
             <circle cx={k.x} cy={k.y} r="3" fill="#334155" />
-            <text x={k.x + 6} y={k.y + 3} fontSize="8.5" fontWeight="600" fill="#e2e8f0">
+            <text
+              x={k.lx}
+              y={k.ly}
+              fontSize="11"
+              fontWeight="700"
+              fill={k.terang ? "#ffffff" : "#334155"}
+            >
               {k.nama}
             </text>
           </g>
         ))}
-        <circle cx="62" cy="80" r="16" fill="none" stroke="#ef4444" strokeWidth="2" className="animasi-cincin" />
-        <circle cx="62" cy="80" r="9" fill="none" stroke="#f87171" strokeWidth="2" className="animasi-cincin" />
-        <circle cx="62" cy="80" r="4.5" fill="#dc2626" stroke="#ffffff" strokeWidth="2" />
-        <text x="52" y="66" fontSize="11" fontWeight="800" fill="#ffffff">
+        <circle cx="54" cy="130" r="16" fill="none" stroke="#ef4444" strokeWidth="2" className="animasi-cincin" />
+        <circle cx="54" cy="130" r="9" fill="none" stroke="#f87171" strokeWidth="2" className="animasi-cincin" />
+        <circle cx="54" cy="130" r="4.5" fill="#dc2626" stroke="#ffffff" strokeWidth="2" />
+        <text x="12" y="122" fontSize="12" fontWeight="800" fill="#ffffff">
           Palu
         </text>
       </svg>

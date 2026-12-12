@@ -23,7 +23,7 @@ type Preferences = {
 
 const PreferencesContext = createContext<Preferences>({
   lang: "id",
-  theme: "light",
+  theme: "dark",
   t: TEKS.id,
   setLang: () => {},
   toggleTheme: () => {},
@@ -35,13 +35,14 @@ export const KUNCI_TEMA = "sultengsiaga-theme";
 /** Skrip kecil yang dijalankan sebelum paint agar tidak ada kedipan tema/bahasa. */
 export const SKRIP_AWAL = `(function(){try{
 var tema=localStorage.getItem("${KUNCI_TEMA}");
-if(tema==="dark"){document.documentElement.classList.add("dark");}
+document.documentElement.classList.toggle("dark",tema!=="light");
 var lang=localStorage.getItem("${KUNCI_LANG}");
 if(lang==="en"||lang==="id"){document.documentElement.lang=lang;}
 }catch(e){}})();`;
 
 /* Penyimpanan eksternal sederhana di atas localStorage.
-   Snapshot server selalu default (Indonesia + terang) agar hidrasi aman. */
+   Snapshot server selalu default (Indonesia + gelap) agar hidrasi aman;
+   hanya pilihan "light" tersimpan yang mengalahkan default gelap. */
 const pendengar = new Set<() => void>();
 
 function berlangganan(callback: () => void): () => void {
@@ -67,14 +68,14 @@ function bacaLang(): Lang {
 
 function bacaTema(): Theme {
   try {
-    return localStorage.getItem(KUNCI_TEMA) === "dark" ? "dark" : "light";
+    return localStorage.getItem(KUNCI_TEMA) === "light" ? "light" : "dark";
   } catch {
-    return "light";
+    return "dark";
   }
 }
 
 const langServer = (): Lang => "id";
-const temaServer = (): Theme => "light";
+const temaServer = (): Theme => "dark";
 
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   const lang = useSyncExternalStore(berlangganan, bacaLang, langServer);

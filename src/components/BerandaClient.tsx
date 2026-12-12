@@ -54,7 +54,7 @@ export default function BerandaClient({
                 </Link>
               </div>
             </div>
-            <div className="animasi-melayang hidden w-72 shrink-0 sm:block lg:w-80">
+            <div className="animasi-melayang hidden w-64 shrink-0 sm:block lg:w-72">
               <PetaSulteng judul={b.petaSulteng} />
             </div>
           </div>
