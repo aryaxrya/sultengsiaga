@@ -16,10 +16,10 @@ langsung membuka dan memakai situs ini.
   terbuka BMKG, lengkap dengan jarak episentrum dari Kota Palu.
 - **Edukasi** — panduan sebelum/saat/sesudah gempa, tanda-tanda tsunami, isi
   tas siaga, dan evakuasi di sekolah/kampus.
-- **Cek Kesiapsiagaan** — penilaian mandiri gedung sekolah/kampus dengan
-  metode SAW (Simple Additive Weighting): skor kesiapsiagaan 0–100 dan
-  rekomendasi perbaikan paling prioritas. Jawaban hanya diproses di browser
-  pengguna, tidak dikirim ke server.
+- **Cek Kesiapsiagaan** — penilaian mandiri 1–3 gedung sekolah/kampus dengan
+  metode SAW (Simple Additive Weighting): skor kesiapsiagaan 0–100 per gedung,
+  peringkat prioritas perbaikan, dan rekomendasi. Jawaban hanya diproses di
+  browser pengguna, tidak dikirim ke server.
 
 ## Sumber data
 

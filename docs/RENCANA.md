@@ -15,7 +15,7 @@
 - [x] Edukasi: sebelum/saat/sesudah gempa, tsunami, tas siaga, evakuasi
 - [x] Cek Kesiapsiagaan: skor SAW + rekomendasi prioritas perbaikan
 - [x] Peta titik gempa (Leaflet + OpenStreetMap)
-- [ ] Perbandingan 1–3 gedung dengan peringkat prioritas perbaikan
+- [x] Perbandingan 1–3 gedung dengan peringkat prioritas perbaikan
 - [ ] Halaman metode SAW yang lebih rinci
 - [x] Deploy ke Vercel (https://sultengsiaga.vercel.app)
 - [ ] Rilis v1.0.0
