@@ -13,6 +13,7 @@ const NAV = [
   { href: "/info-gempa", label: "Info Gempa" },
   { href: "/edukasi", label: "Edukasi" },
   { href: "/cek-kesiapsiagaan", label: "Cek Kesiapsiagaan" },
+  { href: "/metode", label: "Metode" },
 ];
 
 export default function RootLayout({

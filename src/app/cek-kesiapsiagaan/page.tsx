@@ -70,7 +70,11 @@ export default function CekKesiapsiagaan() {
           Nilai kondisi 1–3 gedung sekolah/kampusmu sendiri, lalu bandingkan.
           Sistem menghitung skor kesiapsiagaan tiap gedung dengan metode SAW
           (Simple Additive Weighting) dan mengurutkan gedung yang paling perlu
-          diperbaiki lebih dulu. Tanpa login — jawabanmu hanya diproses di
+          diperbaiki lebih dulu. Penjelasan metodenya ada di{" "}
+          <a href="/metode" className="font-medium underline">
+            halaman Metode
+          </a>
+          . Tanpa login — jawabanmu hanya diproses di
           browser ini dan tidak dikirim ke mana pun.
         </p>
       </header>

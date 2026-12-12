@@ -20,6 +20,8 @@ langsung membuka dan memakai situs ini.
   metode SAW (Simple Additive Weighting): skor kesiapsiagaan 0–100 per gedung,
   peringkat prioritas perbaikan, dan rekomendasi. Jawaban hanya diproses di
   browser pengguna, tidak dikirim ke server.
+- **Metode** — penjelasan SAW: kriteria, bobot, normalisasi, contoh
+  perhitungan, dan keterbatasannya.
 
 ## Sumber data
 
