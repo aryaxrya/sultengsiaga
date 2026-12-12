@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "@/components/Logo";
@@ -23,9 +24,31 @@ function IkonBulan() {
   );
 }
 
+const IKON_NAV: Record<string, string> = {
+  "/": "M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10",
+  "/info-gempa": "M3 12h4l2.5-6 4 12L16 12h5",
+  "/edukasi": "M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Zm0 0v15",
+  "/cek-kesiapsiagaan": "M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6Zm-3 9 2.2 2.2L15.5 10",
+  "/metode": "M5 4h14M5 12h14M5 20h14M9 4v4M15 10v4M8 18v4",
+};
+
 export function Header() {
+  const [menuTerbuka, setMenuTerbuka] = useState(false);
   const { lang, theme, t, setLang, toggleTheme } = usePreferences();
   const pathname = usePathname();
+
+  useEffect(() => {
+    if (!menuTerbuka) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuTerbuka(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [menuTerbuka]);
 
   const nav = [
     { href: "/", label: t.nav.beranda },
@@ -81,9 +104,20 @@ export function Header() {
           >
             {theme === "dark" ? <IkonMatahari /> : <IkonBulan />}
           </button>
+          <button
+            type="button"
+            onClick={() => setMenuTerbuka(true)}
+            aria-label={t.chrome.bukaMenu}
+            aria-expanded={menuTerbuka}
+            className="rounded-full border border-slate-300 p-2 text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800 lg:hidden"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
         </div>
 
-        <nav className="order-3 flex w-full flex-wrap justify-center gap-1 text-sm lg:order-2 lg:w-auto">
+        <nav className="order-3 hidden w-full flex-wrap justify-center gap-1 text-sm lg:order-2 lg:flex lg:w-auto">
           {nav.map((item) => {
             const aktif =
               item.href === "/"
@@ -106,6 +140,117 @@ export function Header() {
           })}
         </nav>
       </div>
+      <div
+        aria-hidden={!menuTerbuka}
+        onClick={() => setMenuTerbuka(false)}
+        className={
+          menuTerbuka
+            ? "fixed inset-0 z-30 bg-slate-950/60 opacity-100 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden"
+            : "pointer-events-none fixed inset-0 z-30 bg-slate-950/60 opacity-0 transition-opacity duration-300 lg:hidden"
+        }
+      />
+      <aside
+        aria-label={t.chrome.menu}
+        className={
+          menuTerbuka
+            ? "fixed inset-y-0 left-0 z-40 flex w-[85vw] max-w-sm translate-x-0 flex-col bg-white shadow-2xl transition-transform duration-300 ease-out dark:bg-slate-900 lg:hidden"
+            : "fixed inset-y-0 left-0 z-40 flex w-[85vw] max-w-sm -translate-x-full flex-col bg-white shadow-2xl transition-transform duration-300 ease-out dark:bg-slate-900 lg:hidden"
+        }
+      >
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+          <span className="text-sm font-extrabold uppercase tracking-[0.2em] text-slate-900 dark:text-white">
+            {t.chrome.menu}
+          </span>
+          <button
+            type="button"
+            onClick={() => setMenuTerbuka(false)}
+            aria-label={t.chrome.tutupMenu}
+            className="rounded-full p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+          >
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <nav className="flex-1 space-y-2 overflow-y-auto px-4 py-4">
+          {nav.map((item) => {
+            const aktif =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMenuTerbuka(false)}
+                aria-current={aktif ? "page" : undefined}
+                className={
+                  aktif
+                    ? "flex items-center gap-3 rounded-2xl bg-red-50 px-4 py-3.5 font-bold uppercase tracking-wide text-red-700 dark:bg-red-950 dark:text-red-300"
+                    : "flex items-center gap-3 rounded-2xl bg-slate-50 px-4 py-3.5 font-semibold uppercase tracking-wide text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                }
+              >
+                <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d={IKON_NAV[item.href]} />
+                </svg>
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="space-y-4 border-t border-slate-200 px-5 py-5 dark:border-slate-800">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
+              {t.chrome.pilihBahasa}
+            </p>
+            <div
+              className="mt-2 flex rounded-full border border-slate-300 p-1 text-sm font-bold dark:border-slate-700"
+              role="group"
+              aria-label={t.chrome.bahasa}
+            >
+              {(["id", "en"] as Lang[]).map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  onClick={() => setLang(l)}
+                  aria-pressed={lang === l}
+                  className={
+                    lang === l
+                      ? "flex-1 rounded-full bg-red-600 px-3 py-2 text-white transition"
+                      : "flex-1 rounded-full px-3 py-2 text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                  }
+                >
+                  {l === "id" ? "🇮🇩 ID" : "🇬🇧 EN"}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="flex items-center justify-between">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
+              {t.chrome.pilihTema}
+            </p>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? t.chrome.temaTerang : t.chrome.temaGelap}
+              aria-pressed={theme === "dark"}
+              className="flex w-16 items-center rounded-full border border-slate-300 p-1 transition dark:border-slate-700"
+            >
+              <span
+                className={
+                  theme === "dark"
+                    ? "ml-auto rounded-full bg-slate-700 p-1.5 text-amber-300 transition-all"
+                    : "rounded-full bg-amber-100 p-1.5 text-amber-600 transition-all"
+                }
+              >
+                {theme === "dark" ? <IkonBulan /> : <IkonMatahari />}
+              </span>
+            </button>
+          </div>
+        </div>
+      </aside>
     </header>
   );
 }
