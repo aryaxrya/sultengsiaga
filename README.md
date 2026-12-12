@@ -22,6 +22,9 @@ langsung membuka dan memakai situs ini.
   browser pengguna, tidak dikirim ke server.
 - **Metode** — penjelasan SAW: kriteria, bobot, normalisasi, contoh
   perhitungan, dan keterbatasannya.
+- **Tampilan** — animasi scroll, motion graphic gelombang seismik, ilustrasi
+  edukasi SVG buatan sendiri, mode gelap/terang, dan bahasa Indonesia/Inggris
+  (default Indonesia); pilihan tema dan bahasa tersimpan di browser.
 
 ## Sumber data
 

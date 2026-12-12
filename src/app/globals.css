@@ -1,5 +1,239 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+::selection {
+  background: #dc2626;
+  color: #fff;
+}
+
+/* ---------- Reveal saat scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-dari-kiri {
+  transform: translateX(-32px);
+}
+.reveal-dari-kanan {
+  transform: translateX(32px);
+}
+.reveal-zoom {
+  transform: scale(0.94) translateY(16px);
+}
+.reveal-terlihat {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Kartu interaktif ---------- */
+.kartu-lift {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+.kartu-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 36px -16px rgb(15 23 42 / 0.28);
+}
+.dark .kartu-lift:hover {
+  box-shadow: 0 18px 36px -14px rgb(0 0 0 / 0.7);
+}
+
+/* ---------- Motion graphic ---------- */
+@keyframes melayang {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+.animasi-melayang {
+  animation: melayang 5s ease-in-out infinite;
+}
+
+@keyframes gelombang-jalan {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+.animasi-gelombang {
+  stroke-dasharray: 14 10;
+  animation: gelombang-jalan 6s linear infinite;
+}
+.animasi-gelombang-lambat {
+  stroke-dasharray: 6 12;
+  animation: gelombang-jalan 11s linear infinite reverse;
+}
+
+@keyframes cincin-menyebar {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+.animasi-cincin {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: cincin-menyebar 2.8s ease-out infinite;
+}
+.animasi-cincin-tunda {
+  animation-delay: 1.4s;
+}
+
+@keyframes goyang-halus {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+.animasi-goyang {
+  transform-origin: bottom center;
+  transform-box: fill-box;
+  animation: goyang-halus 3.2s ease-in-out infinite;
+}
+
+@keyframes naik-turun {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.animasi-naik-turun {
+  animation: naik-turun 3.6s ease-in-out infinite;
+}
+
+@keyframes gradasi-bergerak {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+.animasi-gradasi {
+  background-size: 220% 220%;
+  animation: gradasi-bergerak 14s ease infinite;
+}
+
+@keyframes panah-scroll {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 0.45;
+  }
+}
+.animasi-panah-scroll {
+  animation: panah-scroll 1.9s ease-in-out infinite;
+}
+
+@keyframes denyut-titik {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.55);
+    opacity: 0.55;
+  }
+}
+.animasi-denyut {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: denyut-titik 1.8s ease-in-out infinite;
+}
+
+/* Batang skor hasil SAW */
+.batang-skor {
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Peta Leaflet di mode gelap ---------- */
+.dark .leaflet-tile {
+  filter: invert(90%) hue-rotate(180deg) brightness(0.92) contrast(0.92);
+}
+.dark .leaflet-container {
+  background: #0f172a;
+}
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+.dark .leaflet-bar a {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-color: #334155;
+}
+.dark .leaflet-control-attribution {
+  background: rgb(15 23 42 / 0.85) !important;
+  color: #94a3b8;
+}
+.dark .leaflet-control-attribution a {
+  color: #cbd5e1;
+}
+
+/* ---------- Hormati prefers-reduced-motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animasi-melayang,
+  .animasi-gelombang,
+  .animasi-gelombang-lambat,
+  .animasi-cincin,
+  .animasi-goyang,
+  .animasi-naik-turun,
+  .animasi-gradasi,
+  .animasi-panah-scroll,
+  .animasi-denyut {
+    animation: none;
+  }
+  .kartu-lift,
+  .batang-skor,
+  body {
+    transition: none;
+  }
+  .kartu-lift:hover {
+    transform: none;
+  }
 }

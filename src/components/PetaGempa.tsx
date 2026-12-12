@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { PALU, jarakKePaluKm, type Gempa } from "@/lib/bmkg";
+import { usePreferences } from "@/components/Preferences";
 
 function warnaMagnitudo(m: number): string {
   if (m >= 5) return "#dc2626";
@@ -12,6 +13,7 @@ function warnaMagnitudo(m: number): string {
 }
 
 export default function PetaGempa({ daftar }: { daftar: Gempa[] }) {
+  const { t } = usePreferences();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -34,7 +36,7 @@ export default function PetaGempa({ daftar }: { daftar: Gempa[] }) {
       fillOpacity: 1,
     })
       .addTo(map)
-      .bindPopup("<strong>Kota Palu</strong><br/>Titik acuan jarak");
+      .bindPopup(`<strong>${t.peta.kotaPalu}</strong><br/>${t.peta.titikAcuan}`);
 
     const titik: L.LatLngExpression[] = [[PALU.lat, PALU.lon]];
     for (const g of daftar) {
@@ -53,8 +55,8 @@ export default function PetaGempa({ daftar }: { daftar: Gempa[] }) {
         .addTo(map)
         .bindPopup(
           `<strong>M ${g.Magnitude}</strong> — ${g.Wilayah}<br/>` +
-            `${g.Tanggal} · ${g.Jam}<br/>Kedalaman ${g.Kedalaman}` +
-            (jarak !== null ? `<br/>±${jarak} km dari Palu` : "") +
+            `${g.Tanggal} · ${g.Jam}<br/>${t.peta.kedalaman} ${g.Kedalaman}` +
+            (jarak !== null ? `<br/>±${jarak} ${t.peta.dariPalu}` : "") +
             (g.Potensi ? `<br/>${g.Potensi}` : ""),
         );
     }
@@ -64,20 +66,18 @@ export default function PetaGempa({ daftar }: { daftar: Gempa[] }) {
     return () => {
       map.remove();
     };
-  }, [daftar]);
+  }, [daftar, t]);
 
   return (
     <div>
       <div
         ref={ref}
-        className="z-0 h-[420px] w-full overflow-hidden rounded-2xl border border-slate-200"
+        className="z-0 h-[420px] w-full overflow-hidden rounded-2xl border border-slate-200 shadow-sm dark:border-slate-800"
         role="img"
-        aria-label="Peta titik gempa dari data BMKG dengan Kota Palu sebagai titik acuan"
+        aria-label={t.peta.aria}
       />
-      <p className="mt-2 text-xs text-slate-500">
-        Lingkaran merah/oranye = episentrum gempa (semakin besar, semakin besar
-        magnitudonya). Titik putih = Kota Palu. Klik titik untuk detail. Data:
-        BMKG. Peta dasar: OpenStreetMap.
+      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+        {t.peta.keterangan}
       </p>
     </div>
   );
