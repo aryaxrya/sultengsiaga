@@ -18,7 +18,10 @@
 - [x] Perbandingan 1–3 gedung dengan peringkat prioritas perbaikan
 - [x] Halaman metode SAW yang lebih rinci
 - [x] Deploy ke Vercel (https://sultengsiaga.vercel.app)
-- [ ] Rilis v1.0.0
+- Logo S merah-hitam (SVG buatan sendiri terinspirasi referensi arya; bukan aset Pngtree) di header dan favicon
+
+Catatan: project ini tidak memakai rilis berversi (v1.0.0 dan seterusnya).
+Perubahan dicatat lewat commit di GitHub dan langsung ter-deploy ke Vercel.
 
 ## Pengembangan semester 4
 
