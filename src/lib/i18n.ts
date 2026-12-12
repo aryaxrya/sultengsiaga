@@ -49,9 +49,7 @@ const id = {
       "Dashboard publik berbasis data resmi BMKG. Tanpa login, tanpa notifikasi — cukup buka, baca, dan siapkan diri. Dilengkapi edukasi kebencanaan dan cek kesiapsiagaan sekolah/kampus.",
     tombolInfo: "Lihat Info Gempa",
     tombolCek: "Cek Kesiapsiagaan",
-    chipTanpaLogin: "Tanpa login",
-    chipGratis: "Gratis untuk masyarakat",
-    chipSaw: "Skor kesiapsiagaan SAW",
+    petaSulteng: "Peta Sulawesi Tengah · Palu",
     gulir: "Gulir ke bawah",
     gempaTerbaru: "Gempa terbaru (BMKG)",
     dataGagal:
@@ -391,9 +389,7 @@ const en: Teks = {
       "A public dashboard powered by official BMKG data. No login, no notifications — just open it, read, and get prepared. Includes disaster education and a school/campus building preparedness check.",
     tombolInfo: "See Earthquake Info",
     tombolCek: "Check Preparedness",
-    chipTanpaLogin: "No login",
-    chipGratis: "Free for everyone",
-    chipSaw: "SAW preparedness score",
+    petaSulteng: "Map of Central Sulawesi · Palu",
     gulir: "Scroll down",
     gempaTerbaru: "Latest earthquake (BMKG)",
     dataGagal:

@@ -37,7 +37,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur transition-colors dark:border-slate-800 dark:bg-slate-950/90">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 lg:grid lg:grid-cols-[auto_1fr_auto]">
         <Link
           href="/"
           className="group flex items-center gap-2 text-lg font-extrabold tracking-tight text-slate-900 dark:text-white"
@@ -50,7 +50,7 @@ export function Header() {
           </span>
         </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2 lg:order-3 lg:ml-0">
           <div
             className="flex rounded-full border border-slate-300 p-0.5 text-xs font-bold dark:border-slate-700"
             role="group"
@@ -83,7 +83,7 @@ export function Header() {
           </button>
         </div>
 
-        <nav className="flex w-full flex-wrap gap-1 text-sm sm:w-auto">
+        <nav className="order-3 flex w-full flex-wrap justify-center gap-1 text-sm lg:order-2 lg:w-auto">
           {nav.map((item) => {
             const aktif =
               item.href === "/"

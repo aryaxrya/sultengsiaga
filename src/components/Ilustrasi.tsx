@@ -280,3 +280,63 @@ export default function Ilustrasi({
     </div>
   );
 }
+
+export function PetaSulteng({ judul }: { judul: string }) {
+  const kota = [
+    { nama: "Tolitoli", x: 66, y: 52 },
+    { nama: "Poso", x: 104, y: 92 },
+    { nama: "Luwuk", x: 158, y: 68 },
+    { nama: "Morowali", x: 134, y: 108 },
+  ];
+  return (
+    <div
+      className="overflow-hidden rounded-3xl border border-white/15 bg-slate-950/50 shadow-2xl backdrop-blur"
+      role="img"
+      aria-label={judul}
+    >
+      <svg viewBox="0 0 240 200" className="h-52 w-full lg:h-60" aria-hidden="true">
+        <defs>
+          <linearGradient id="peta-sulteng-darat" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#f8fafc" />
+            <stop offset="1" stopColor="#cbd5e1" />
+          </linearGradient>
+          <radialGradient id="peta-sulteng-sorot" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stopColor="#ef4444" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#ef4444" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        {Array.from({ length: 7 }, (_, i) => (
+          <line key={`v${i}`} x1={20 + i * 34} y1="8" x2={20 + i * 34} y2="192" stroke="#ffffff" strokeOpacity="0.07" />
+        ))}
+        {Array.from({ length: 6 }, (_, i) => (
+          <line key={`h${i}`} x1="8" y1={18 + i * 34} x2="232" y2={18 + i * 34} stroke="#ffffff" strokeOpacity="0.07" />
+        ))}
+        <path
+          d="M38 78 58 62l24-4 22-20 34-14 38-6 28 10-16 14-38 8-26 12 18 14 26 28-14 12-32-24-14 16 4 34-18 24-18-28-6-30-22 8-20-18 14-10Z"
+          fill="url(#peta-sulteng-darat)"
+          stroke="#94a3b8"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <ellipse cx="86" cy="84" rx="46" ry="38" fill="url(#peta-sulteng-sorot)" />
+        {kota.map((k) => (
+          <g key={k.nama}>
+            <circle cx={k.x} cy={k.y} r="3" fill="#334155" />
+            <text x={k.x + 6} y={k.y + 3} fontSize="8.5" fontWeight="600" fill="#e2e8f0">
+              {k.nama}
+            </text>
+          </g>
+        ))}
+        <circle cx="62" cy="80" r="16" fill="none" stroke="#ef4444" strokeWidth="2" className="animasi-cincin" />
+        <circle cx="62" cy="80" r="9" fill="none" stroke="#f87171" strokeWidth="2" className="animasi-cincin" />
+        <circle cx="62" cy="80" r="4.5" fill="#dc2626" stroke="#ffffff" strokeWidth="2" />
+        <text x="52" y="66" fontSize="11" fontWeight="800" fill="#ffffff">
+          Palu
+        </text>
+      </svg>
+      <p className="border-t border-white/10 px-4 py-2.5 text-center text-xs font-semibold tracking-wide text-slate-200">
+        {judul}
+      </p>
+    </div>
+  );
+}

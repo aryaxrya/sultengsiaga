@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import GempaCard from "@/components/GempaCard";
-import { GelombangSeismik } from "@/components/Ilustrasi";
-import Logo from "@/components/Logo";
+import { GelombangSeismik, PetaSulteng } from "@/components/Ilustrasi";
 import PetaGempaClient from "@/components/PetaGempaClient";
 import { usePreferences } from "@/components/Preferences";
 import Reveal from "@/components/Reveal";
@@ -54,19 +53,9 @@ export default function BerandaClient({
                   {b.tombolCek}
                 </Link>
               </div>
-              <ul className="mt-7 flex flex-wrap gap-2 text-xs font-medium text-slate-200">
-                {[b.chipTanpaLogin, b.chipGratis, b.chipSaw].map((chip) => (
-                  <li
-                    key={chip}
-                    className="rounded-full border border-white/20 bg-white/5 px-3 py-1"
-                  >
-                    {chip}
-                  </li>
-                ))}
-              </ul>
             </div>
-            <div className="animasi-melayang hidden shrink-0 rounded-3xl bg-white/95 p-5 shadow-2xl sm:block">
-              <Logo className="h-28 w-28 lg:h-36 lg:w-36" />
+            <div className="animasi-melayang hidden w-72 shrink-0 sm:block lg:w-80">
+              <PetaSulteng judul={b.petaSulteng} />
             </div>
           </div>
           <p className="animasi-panah-scroll relative mt-10 flex items-center gap-2 text-xs font-medium text-slate-300">
