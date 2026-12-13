@@ -18,7 +18,7 @@ export const metadata: Metadata = {
       "Dashboard publik informasi gempa BMKG, edukasi kebencanaan, dan cek kesiapsiagaan sekolah/kampus di Sulawesi Tengah.",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.jpg?v=3",
         width: 1200,
         height: 630,
         alt: "Beranda SultengSiaga: info gempa dan kesiapsiagaan untuk Sulawesi Tengah",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: "SultengSiaga — Info Gempa & Kesiapsiagaan Sulawesi Tengah",
     description:
       "Dashboard publik informasi gempa BMKG, edukasi kebencanaan, dan cek kesiapsiagaan sekolah/kampus di Sulawesi Tengah.",
-    images: ["/og-image.jpg"],
+    images: ["/og-image.jpg?v=3"],
   },
 };
 
