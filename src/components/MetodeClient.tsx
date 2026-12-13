@@ -16,7 +16,7 @@ const CONTOH = [
 ];
 
 const KELAS_KARTU =
-  "kartu-lift rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900";
+  "kartu-lift rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900";
 const KELAS_TEKS =
   "mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300";
 const KELAS_KODE =
@@ -30,7 +30,7 @@ export default function MetodeClient() {
     <div className="space-y-8">
       <Reveal>
         <header>
-          <h1 className="text-3xl font-extrabold sm:text-4xl">{m.judul}</h1>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{m.judul}</h1>
           <p className="mt-3 max-w-2xl leading-relaxed text-slate-600 dark:text-slate-300">
             {m.introA}{" "}
             <strong className="text-slate-900 dark:text-white">
@@ -43,7 +43,7 @@ export default function MetodeClient() {
 
       <Reveal arah="kiri">
         <section className={KELAS_KARTU}>
-          <h2 className="text-lg font-bold">{m.s1Judul}</h2>
+          <h2 className="text-lg font-semibold">{m.s1Judul}</h2>
           <p className={KELAS_TEKS}>
             {m.s1IsiA} <em>benefit</em> {m.s1IsiB}
           </p>
@@ -73,7 +73,7 @@ export default function MetodeClient() {
                         {Math.round(k.bobot * 100)}%
                         <span
                           aria-hidden="true"
-                          className="hidden h-1.5 rounded-full bg-gradient-to-r from-red-600 to-orange-400 sm:block"
+                          className="hidden h-1 rounded-sm bg-red-600 sm:block"
                           style={{ width: `${k.bobot * 220}px` }}
                         />
                       </span>
@@ -89,7 +89,7 @@ export default function MetodeClient() {
 
       <Reveal arah="kanan">
         <section className={KELAS_KARTU}>
-          <h2 className="text-lg font-bold">{m.s2Judul}</h2>
+          <h2 className="text-lg font-semibold">{m.s2Judul}</h2>
           <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
             {m.skala.map((label, i) => (
               <li key={label} className="flex items-center gap-3">
@@ -113,7 +113,7 @@ export default function MetodeClient() {
 
       <Reveal arah="kiri">
         <section className={KELAS_KARTU}>
-          <h2 className="text-lg font-bold">{m.s3Judul}</h2>
+          <h2 className="text-lg font-semibold">{m.s3Judul}</h2>
           <p className={KELAS_TEKS}>
             {m.s3IsiA}{" "}
             <strong className="text-slate-900 dark:text-white">
@@ -125,7 +125,7 @@ export default function MetodeClient() {
             {m.s3RumusA} <code className={KELAS_KODE}>{m.rumusR}</code>{" "}
             {m.s3RumusB}
           </p>
-          <p className="mt-3 rounded-2xl bg-gradient-to-r from-red-50 to-orange-50 p-4 text-center font-mono text-sm font-semibold text-slate-800 dark:from-red-950 dark:to-slate-800 dark:text-slate-100">
+          <p className="mt-3 rounded-xl bg-slate-100 p-4 text-center font-mono text-sm font-medium text-slate-800 dark:bg-slate-800 dark:text-slate-100">
             {m.rumusSkor}
           </p>
           <p className={`mt-3 ${KELAS_TEKS}`}>
@@ -139,7 +139,7 @@ export default function MetodeClient() {
 
       <Reveal arah="kanan">
         <section className={KELAS_KARTU}>
-          <h2 className="text-lg font-bold">{m.s4Judul}</h2>
+          <h2 className="text-lg font-semibold">{m.s4Judul}</h2>
           <p className={KELAS_TEKS}>{m.s4Isi}</p>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[560px] text-left text-sm">
@@ -190,7 +190,7 @@ export default function MetodeClient() {
 
       <Reveal arah="zoom">
         <section className={KELAS_KARTU}>
-          <h2 className="text-lg font-bold">{m.batasJudul}</h2>
+          <h2 className="text-lg font-semibold">{m.batasJudul}</h2>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
             {m.batas.map((item) => (
               <li key={item}>{item}</li>

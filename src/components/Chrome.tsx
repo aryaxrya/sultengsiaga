@@ -64,9 +64,9 @@ export function Header() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 lg:grid lg:grid-cols-[auto_1fr_auto]">
         <Link
           href="/"
-          className="group flex items-center gap-2 text-lg font-extrabold tracking-tight text-slate-900 dark:text-white"
+          className="flex items-center gap-2 text-lg font-semibold tracking-tight text-slate-900 dark:text-white"
         >
-          <span className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+          <span>
             <Logo />
           </span>
           <span>
@@ -76,7 +76,7 @@ export function Header() {
 
         <div className="ml-auto flex items-center gap-2 lg:order-3 lg:ml-0">
           <div
-            className="flex rounded-full border border-slate-300 p-0.5 text-xs font-bold dark:border-slate-700"
+            className="flex rounded-lg border border-slate-300 p-0.5 text-xs font-semibold dark:border-slate-700"
             role="group"
             aria-label={t.chrome.bahasa}
           >
@@ -88,8 +88,8 @@ export function Header() {
                 aria-pressed={lang === l}
                 className={
                   lang === l
-                    ? "rounded-full bg-red-600 px-2.5 py-1 text-white transition"
-                    : "rounded-full px-2.5 py-1 text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                    ? "rounded-md bg-red-600 px-2.5 py-1 text-white transition-colors"
+                    : "rounded-md px-2.5 py-1 text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                 }
               >
                 {l.toUpperCase()}
@@ -101,7 +101,7 @@ export function Header() {
             onClick={toggleTheme}
             aria-label={theme === "dark" ? t.chrome.temaTerang : t.chrome.temaGelap}
             aria-pressed={theme === "dark"}
-            className="rounded-full border border-slate-300 p-2 text-slate-600 transition hover:rotate-12 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:text-amber-300 dark:hover:bg-slate-800 dark:hover:text-amber-200"
+            className="rounded-lg border border-slate-300 p-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:text-amber-300 dark:hover:bg-slate-800 dark:hover:text-amber-200"
           >
             {theme === "dark" ? <IkonMatahari /> : <IkonBulan />}
           </button>
@@ -110,7 +110,7 @@ export function Header() {
             onClick={() => setMenuTerbuka(true)}
             aria-label={t.chrome.bukaMenu}
             aria-expanded={menuTerbuka}
-            className="rounded-full border border-slate-300 p-2 text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800 lg:hidden"
+            className="rounded-lg border border-slate-300 p-2 text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800 lg:hidden"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
               <path d="M4 7h16M4 12h16M4 17h16" />
@@ -131,8 +131,8 @@ export function Header() {
                 aria-current={aktif ? "page" : undefined}
                 className={
                   aktif
-                    ? "rounded-full bg-red-50 px-3 py-1.5 font-semibold text-red-700 transition dark:bg-red-950 dark:text-red-300"
-                    : "rounded-full px-3 py-1.5 font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                    ? "rounded-lg bg-red-50 px-3 py-1.5 font-medium text-red-700 transition-colors dark:bg-red-950 dark:text-red-300"
+                    : "rounded-lg px-3 py-1.5 font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                 }
               >
                 {item.label}
@@ -160,7 +160,7 @@ export function Header() {
         }
       >
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
-          <span className="text-sm font-extrabold uppercase tracking-[0.2em] text-slate-900 dark:text-white">
+          <span className="text-base font-semibold text-slate-900 dark:text-white">
             {t.chrome.menu}
           </span>
           <button
@@ -189,8 +189,8 @@ export function Header() {
                 aria-current={aktif ? "page" : undefined}
                 className={
                   aktif
-                    ? "flex items-center gap-3 rounded-2xl bg-red-50 px-4 py-3.5 font-bold uppercase tracking-wide text-red-700 dark:bg-red-950 dark:text-red-300"
-                    : "flex items-center gap-3 rounded-2xl bg-slate-50 px-4 py-3.5 font-semibold uppercase tracking-wide text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                    ? "flex items-center gap-3 rounded-xl bg-red-50 px-4 py-3.5 font-medium text-red-700 dark:bg-red-950 dark:text-red-300"
+                    : "flex items-center gap-3 rounded-xl bg-slate-50 px-4 py-3.5 font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                 }
               >
                 <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -204,11 +204,11 @@ export function Header() {
 
         <div className="space-y-4 border-t border-slate-200 px-5 py-5 dark:border-slate-800">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
+            <p className="text-[13px] font-medium text-slate-500 dark:text-slate-400">
               {t.chrome.pilihBahasa}
             </p>
             <div
-              className="mt-2 flex rounded-full border border-slate-300 p-1 text-sm font-bold dark:border-slate-700"
+              className="mt-2 flex rounded-lg border border-slate-300 p-1 text-sm font-semibold dark:border-slate-700"
               role="group"
               aria-label={t.chrome.bahasa}
             >
@@ -220,17 +220,17 @@ export function Header() {
                   aria-pressed={lang === l}
                   className={
                     lang === l
-                      ? "flex-1 rounded-full bg-red-600 px-3 py-2 text-white transition"
-                      : "flex-1 rounded-full px-3 py-2 text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                      ? "flex-1 rounded-md bg-red-600 px-3 py-2 text-white transition-colors"
+                      : "flex-1 rounded-md px-3 py-2 text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                   }
                 >
-                  {l === "id" ? "🇮🇩 ID" : "🇬🇧 EN"}
+                  {l === "id" ? "ID" : "EN"}
                 </button>
               ))}
             </div>
           </div>
           <div className="flex items-center justify-between">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
+            <p className="text-[13px] font-medium text-slate-500 dark:text-slate-400">
               {t.chrome.pilihTema}
             </p>
             <button
@@ -243,8 +243,8 @@ export function Header() {
               <span
                 className={
                   theme === "dark"
-                    ? "ml-auto rounded-full bg-slate-700 p-1.5 text-amber-300 transition-all"
-                    : "rounded-full bg-amber-100 p-1.5 text-amber-600 transition-all"
+                    ? "ml-auto rounded-full bg-slate-700 p-1.5 text-amber-300 transition-transform"
+                    : "rounded-full bg-amber-100 p-1.5 text-amber-600 transition-transform"
                 }
               >
                 {theme === "dark" ? <IkonBulan /> : <IkonMatahari />}

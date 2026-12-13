@@ -15,10 +15,6 @@ export default function GempaCard({ gempa }: { gempa: Gempa }) {
         : "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300";
   return (
     <article className="kartu-lift group relative h-full overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-red-600 via-orange-500 to-amber-400 transition-transform duration-500 group-hover:scale-x-100"
-      />
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -29,7 +25,7 @@ export default function GempaCard({ gempa }: { gempa: Gempa }) {
           </h3>
         </div>
         <span
-          className={`shrink-0 rounded-full px-3 py-1 text-sm font-bold ${warnaBadge}`}
+          className={`shrink-0 rounded-md px-2.5 py-1 text-sm font-semibold tabular-nums ${warnaBadge}`}
         >
           M {gempa.Magnitude}
         </span>

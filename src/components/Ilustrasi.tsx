@@ -13,13 +13,13 @@ export type JenisIlustrasi =
   | "evakuasi";
 
 const LATAR: Record<JenisIlustrasi, string> = {
-  sebelum: "from-emerald-100 to-teal-50 dark:from-emerald-950 dark:to-slate-900",
-  saat: "from-red-100 to-orange-50 dark:from-red-950 dark:to-slate-900",
-  sesudah: "from-sky-100 to-cyan-50 dark:from-sky-950 dark:to-slate-900",
-  tsunami: "from-blue-100 to-cyan-50 dark:from-blue-950 dark:to-slate-900",
-  tas: "from-amber-100 to-yellow-50 dark:from-amber-950 dark:to-slate-900",
-  golden: "from-violet-100 to-fuchsia-50 dark:from-violet-950 dark:to-slate-900",
-  evakuasi: "from-lime-100 to-emerald-50 dark:from-lime-950 dark:to-slate-900",
+  sebelum: "bg-emerald-50 dark:bg-emerald-950/40",
+  saat: "bg-red-50 dark:bg-red-950/40",
+  sesudah: "bg-sky-50 dark:bg-sky-950/40",
+  tsunami: "bg-blue-50 dark:bg-blue-950/40",
+  tas: "bg-amber-50 dark:bg-amber-950/40",
+  golden: "bg-amber-50 dark:bg-amber-950/40",
+  evakuasi: "bg-emerald-50 dark:bg-emerald-950/40",
 };
 
 /** Gelombang seismik beranimasi untuk latar hero. */
@@ -310,7 +310,7 @@ export default function Ilustrasi({
 }) {
   return (
     <div
-      className={`overflow-hidden rounded-xl bg-gradient-to-br ${LATAR[jenis]}`}
+      className={`overflow-hidden rounded-xl ${LATAR[jenis]}`}
       role="img"
       aria-label={judul}
     >
@@ -335,7 +335,7 @@ export function PetaSulteng({ judul }: { judul: string }) {
   ];
   return (
     <div
-      className="overflow-hidden rounded-3xl border border-white/15 bg-slate-950/50 shadow-2xl backdrop-blur"
+      className="overflow-hidden rounded-2xl border border-white/15 bg-slate-900"
       role="img"
       aria-label={judul}
     >
@@ -386,7 +386,7 @@ export function PetaSulteng({ judul }: { judul: string }) {
           Palu
         </text>
       </svg>
-      <p className="border-t border-white/10 px-4 py-2.5 text-center text-xs font-semibold tracking-wide text-slate-200">
+      <p className="border-t border-white/10 px-4 py-2.5 text-center text-xs font-medium text-slate-300">
         {judul}
       </p>
     </div>

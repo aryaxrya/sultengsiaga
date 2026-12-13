@@ -66,12 +66,12 @@ export default function CekKesiapsiagaan() {
     <div className="space-y-8">
       <Reveal>
         <header>
-          <h1 className="text-3xl font-extrabold sm:text-4xl">{c.judul}</h1>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{c.judul}</h1>
           <p className="mt-3 max-w-2xl leading-relaxed text-slate-600 dark:text-slate-300">
             {c.deskripsiA}{" "}
             <a
               href="/metode"
-              className="font-semibold text-red-600 underline decoration-red-300 underline-offset-2 transition hover:text-red-500 dark:text-red-400 dark:decoration-red-800"
+              className="font-semibold text-red-600 underline decoration-red-300 underline-offset-2 transition-colors hover:text-red-500 dark:text-red-400 dark:decoration-red-800"
             >
               {c.halamanMetode}
             </a>
@@ -89,8 +89,8 @@ export default function CekKesiapsiagaan() {
               onClick={() => setAktifId(g.id)}
               className={
                 g.id === aktif.id
-                  ? "rounded-full bg-slate-900 px-4 py-1.5 text-sm font-semibold text-white transition dark:bg-white dark:text-slate-900"
-                  : "rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm font-medium text-slate-600 transition hover:-translate-y-0.5 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                  ? "rounded-lg bg-slate-900 px-4 py-1.5 text-sm font-semibold text-white transition dark:bg-white dark:text-slate-900"
+                  : "rounded-lg border border-slate-300 bg-white px-4 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
               }
             >
               {g.nama.trim() || `${c.gedung} ${i + 1}`}
@@ -103,7 +103,7 @@ export default function CekKesiapsiagaan() {
             <button
               type="button"
               onClick={tambahGedung}
-              className="rounded-full border border-dashed border-slate-400 px-4 py-1.5 text-sm font-medium text-slate-600 transition hover:-translate-y-0.5 hover:border-red-400 hover:text-red-600 dark:border-slate-600 dark:text-slate-300 dark:hover:border-red-500 dark:hover:text-red-400"
+              className="rounded-lg border border-dashed border-slate-400 px-4 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:border-red-400 hover:text-red-600 dark:border-slate-600 dark:text-slate-300 dark:hover:border-red-500 dark:hover:text-red-400"
             >
               {c.tambahGedung}
             </button>
@@ -112,7 +112,7 @@ export default function CekKesiapsiagaan() {
       </Reveal>
 
       <Reveal tunda={140}>
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div className="min-w-56 flex-1">
               <label className="block text-sm font-semibold" htmlFor="nama-gedung">
@@ -132,7 +132,7 @@ export default function CekKesiapsiagaan() {
               <button
                 type="button"
                 onClick={() => hapusGedung(aktif.id)}
-                className="rounded-full border border-red-200 px-4 py-1.5 text-sm font-medium text-red-600 transition hover:bg-red-50 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950"
+                className="rounded-lg border border-red-200 px-4 py-1.5 text-sm font-medium text-red-600 transition-colors hover:bg-red-50 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950"
               >
                 {c.hapusGedung}
               </button>
@@ -166,8 +166,8 @@ export default function CekKesiapsiagaan() {
                         }
                         className={
                           aktif.jawaban[k.id] === nilai
-                            ? "scale-105 rounded-full bg-slate-900 px-4 py-1.5 text-sm font-semibold text-white shadow-md transition dark:bg-white dark:text-slate-900"
-                            : "rounded-full border border-slate-300 px-4 py-1.5 text-sm font-medium text-slate-600 transition hover:-translate-y-0.5 hover:border-red-300 hover:bg-red-50 hover:text-red-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-red-800 dark:hover:bg-red-950 dark:hover:text-red-300"
+                            ? "scale-105 rounded-lg bg-slate-900 px-4 py-1.5 text-sm font-semibold text-white shadow-md transition dark:bg-white dark:text-slate-900"
+                            : "rounded-lg border border-slate-300 px-4 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-red-800 dark:hover:bg-red-950 dark:hover:text-red-300"
                         }
                       >
                         {c.pilihan[i]}
@@ -183,7 +183,7 @@ export default function CekKesiapsiagaan() {
             type="button"
             disabled={!semuaLengkap}
             onClick={() => setSudahDinilai(true)}
-            className="mt-8 rounded-full bg-red-600 px-6 py-2.5 font-semibold text-white shadow-lg shadow-red-600/25 transition enabled:hover:-translate-y-0.5 enabled:hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+            className="mt-8 rounded-lg bg-red-600 px-6 py-2.5 font-medium text-white transition-colors enabled:hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {daftar.length > 1 ? c.tombolBanding : c.tombolHitung}
           </button>
@@ -197,8 +197,8 @@ export default function CekKesiapsiagaan() {
 
       {peringkat && (
         <Reveal arah="zoom">
-          <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="text-lg font-bold">
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <h2 className="text-lg font-semibold">
               {peringkat.length > 1 ? c.peringkatJudul : c.hasilJudul}
             </h2>
             {peringkat.length > 1 && (
@@ -219,7 +219,7 @@ export default function CekKesiapsiagaan() {
                     </p>
                     <p className="text-sm text-slate-600 dark:text-slate-300">
                       {c.skor}{" "}
-                      <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
+                      <span className="text-2xl font-semibold tabular-nums text-slate-900 dark:text-white">
                         {item.hasil.skor}
                       </span>{" "}
                       ·{" "}
@@ -230,10 +230,10 @@ export default function CekKesiapsiagaan() {
                     <div
                       className={`batang-skor h-full rounded-full ${
                         item.hasil.skor >= 80
-                          ? "bg-gradient-to-r from-emerald-600 to-emerald-400"
+                          ? "bg-emerald-600"
                           : item.hasil.skor >= 55
-                            ? "bg-gradient-to-r from-amber-600 to-amber-400"
-                            : "bg-gradient-to-r from-red-700 to-red-400"
+                            ? "bg-amber-500"
+                            : "bg-red-600"
                       }`}
                       style={{ width: `${item.hasil.skor}%` }}
                     />
